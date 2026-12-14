@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DecisionFit Analytics</title>
 <meta name="description" content="DecisionFit Analytics: eğitim kurumlarının kendi verilerinden öğrenmesi için analiz ve yazılım. Trakya Teknopark, Edirne.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cf%22%3E%3Crect%20x%3D%2232%22%20y%3D%220%22%20width%3D%2232%22%20height%3D%2232%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%227%22%3E%3Cg%20stroke%3D%22%230f1c3a%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2213%22%3E%3Crect%20x%3D%2226%22%20y%3D%2226%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%232b5fd9%22%3E%3Crect%20x%3D%2226%22%20y%3D%2226%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22/%3E%3C/g%3E%3Cg%20clip-path%3D%22url%28%23cf%29%22%3E%3Cg%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2213%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22/%3E%3C/g%3E%3Cg%20stroke%3D%22%230f1c3a%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%229%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2241%22%20r%3D%2212%22%20stroke%3D%22%232b5fd9%22/%3E%3Cpath%20d%3D%22M33%2053%20V24%20C33%2014%2038.5%209%2047%209%22%20stroke%3D%22%236a3db8%22/%3E%3Cpath%20d%3D%22M33%2031%20H46%22%20stroke%3D%22%236a3db8%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,14 +19,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Montserrat","Av
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em}
-.grad{background:linear-gradient(90deg,#2b5fd9 0%,#4f8ff0 45%,#3cc6bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hgrid{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+.grad{background:linear-gradient(90deg,#2b5fd9 0%,#5048d0 50%,#6a3db8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hgrid{display:block;max-width:980px}
 @media (max-width:900px){.hgrid{grid-template-columns:1fr}.viz{min-height:360px!important}}
 @media (max-width:520px){.viz{display:none}}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
 .b1{width:46vw;height:46vw;left:48%;top:8%;background:#9fc3ff}
-.b2{width:36vw;height:36vw;left:62%;top:42%;background:#9fe3dc;animation-duration:22s}
-.b3{width:30vw;height:30vw;left:10%;top:55%;background:#d3c6fb;animation-duration:26s}
+.b2{width:36vw;height:36vw;left:62%;top:42%;background:#c4b0f3;animation-duration:22s}
+.b3{width:30vw;height:30vw;left:10%;top:55%;background:#d9cdfb;animation-duration:26s}
 .b4{width:24vw;height:24vw;left:30%;top:4%;background:#cfe1ff;animation-duration:20s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6%,5%) scale(1.12)}}
 .glass{background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 70px -30px rgba(20,40,90,.45)}
@@ -49,8 +49,8 @@ h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em
 
     <div style="position:relative;max-width:1200px;width:100%;margin:0 auto;padding:20px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
       <a href="#" aria-label="DecisionFit Analytics" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="cn"><rect x="32" y="0" width="32" height="32"/></clipPath></defs><g fill="none" stroke-width="7"><g stroke="#0f1c3a"><rect x="8" y="8" width="30" height="30" rx="6"/></g><g stroke="#eef4fd" stroke-width="13"><rect x="26" y="26" width="30" height="30" rx="6"/></g><g stroke="#2b5fd9"><rect x="26" y="26" width="30" height="30" rx="6"/></g><g clip-path="url(#cn)"><g stroke="#eef4fd" stroke-width="13"><rect x="8" y="8" width="30" height="30" rx="6"/></g><g stroke="#0f1c3a"><rect x="8" y="8" width="30" height="30" rx="6"/></g></g></g></svg>
-        <span style="font-size:22px;font-weight:700;letter-spacing:-.02em;color:#0f1c3a">Decision<span style="color:#2b5fd9">Fit</span></span>
+        <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><circle cx="21" cy="41" r="12" stroke="#2b5fd9"/><path d="M33 53 V24 C33 14 38.5 9 47 9" stroke="#6a3db8"/><path d="M33 31 H46" stroke="#6a3db8"/></g></svg>
+        <span style="font-size:22px;font-weight:700;letter-spacing:-.02em;color:#0f1c3a">Decision<span style="color:#6a3db8">Fit</span></span>
       </a>
       <nav style="display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;font-weight:500;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);padding:6px;border-radius:999px;box-shadow:0 10px 30px -18px rgba(20,40,90,.4)">
         <a href="#cozumler" style="text-decoration:none;padding:8px 14px">Çözümler</a>
@@ -68,56 +68,11 @@ h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em
           <h1 style="font-size:clamp(42px,8vw,96px);font-weight:700;margin:0 0 26px;line-height:.98;letter-spacing:-.045em">Veriniz<br>konuşsun,<br><span class="grad">siz karar verin.</span></h1>
           <p style="font-size:clamp(16px,2.1vw,20px);max-width:540px;margin:0 0 38px;color:#3d4a68;line-height:1.65">Üniversitelerin ve eğitim kurumlarının elindeki dağınık veriyi sade kanıta, kanıtı da öğrenci ve kurum için daha iyi kararlara dönüştürüyoruz.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a href="#iletisim" style="background:linear-gradient(90deg,#2b5fd9,#4f8ff0);color:#fff;padding:17px 30px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 18px 40px -14px rgba(43,95,217,.75)">Görüşme planlayın →</a>
+            <a href="#iletisim" style="background:linear-gradient(90deg,#2b5fd9,#6a3db8);color:#fff;padding:17px 30px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 18px 40px -14px rgba(90,64,200,.6)">Görüşme planlayın →</a>
             <a href="#cozumler" style="padding:17px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid rgba(15,28,58,.18);background:rgba(255,255,255,.5)">Çözümleri keşfedin</a>
           </div>
         </div>
 
-        <div class="viz" aria-hidden="true" style="position:relative;min-height:440px;display:flex;align-items:center">
-          <div class="glass float1" style="width:100%;border-radius:28px;padding:22px 20px 18px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.22em;color:#55627e"><span>VERİ</span><span>ANALİZ</span><span>KARAR</span></div>
-            <svg viewBox="0 0 460 340" width="100%" style="display:block;font-family:inherit">
-              <defs>
-                <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#9dbcf2"/><stop offset="1" stop-color="#2b5fd9"/></linearGradient>
-                <linearGradient id="fo" x1="0" x2="1"><stop offset="0" stop-color="#2b5fd9"/><stop offset="1" stop-color="#2bb8ad"/></linearGradient>
-                <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#3ce0cf"/></linearGradient>
-                <path id="p1" d="M138 43 C185 43 185 170 230 170"/>
-                <path id="p2" d="M138 128 C185 128 185 170 230 170"/>
-                <path id="p3" d="M138 212 C185 212 185 170 230 170"/>
-                <path id="p4" d="M138 297 C185 297 185 170 230 170"/>
-                <path id="po" d="M266 170 L318 170"/>
-              </defs>
-              <g fill="none" stroke="url(#fl)" stroke-width="2.5" class="dash">
-                <use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/>
-              </g>
-              <use href="#po" fill="none" stroke="url(#fo)" stroke-width="4" class="dash"/>
-              <g fill="#2b5fd9">
-                <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-                <circle r="4"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-                <circle r="4"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-                <circle r="4"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-              </g>
-              <circle r="5" fill="#2bb8ad"><animateMotion dur="1.3s" repeatCount="indefinite"><mpath href="#po"/></animateMotion></circle>
-              <g font-size="12" font-weight="600" fill="#0f1c3a">
-                <rect x="0" y="20" width="138" height="46" rx="14" fill="#fff" stroke="#dbe5f6"/><text x="14" y="40">Öğrenci bilgi</text><text x="14" y="55" fill="#55627e" font-weight="500">sistemi</text>
-                <rect x="0" y="105" width="138" height="46" rx="14" fill="#fff" stroke="#dbe5f6"/><text x="14" y="125">Anketler ve</text><text x="14" y="140" fill="#55627e" font-weight="500">ölçekler</text>
-                <rect x="0" y="189" width="138" height="46" rx="14" fill="#fff" stroke="#dbe5f6"/><text x="14" y="209">Ders ve kayıt</text><text x="14" y="224" fill="#55627e" font-weight="500">verisi</text>
-                <rect x="0" y="274" width="138" height="46" rx="14" fill="#fff" stroke="#dbe5f6"/><text x="14" y="294">Geri</text><text x="14" y="309" fill="#55627e" font-weight="500">bildirimler</text>
-              </g>
-              <circle cx="248" cy="170" r="30" fill="none" stroke="#5b9bff" stroke-width="2" opacity=".5" class="ring"/>
-              <circle cx="248" cy="170" r="34" fill="#fff" stroke="#dbe5f6"/>
-              <g transform="translate(225 147) scale(.72)"><defs><clipPath id="cv"><rect x="32" y="0" width="32" height="32"/></clipPath></defs><g fill="none" stroke-width="7"><g stroke="#0f1c3a"><rect x="8" y="8" width="30" height="30" rx="6"/></g><g stroke="#ffffff" stroke-width="13"><rect x="26" y="26" width="30" height="30" rx="6"/></g><g stroke="#2b5fd9"><rect x="26" y="26" width="30" height="30" rx="6"/></g><g clip-path="url(#cv)"><g stroke="#ffffff" stroke-width="13"><rect x="8" y="8" width="30" height="30" rx="6"/></g><g stroke="#0f1c3a"><rect x="8" y="8" width="30" height="30" rx="6"/></g></g></g></g>
-              <text x="248" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1c3a">DecisionFit</text>
-              <rect x="318" y="88" width="142" height="164" rx="18" fill="#0f1c3a"/>
-              <text x="334" y="116" font-size="12" font-weight="700" fill="#fff">Karar panosu</text>
-              <g font-size="11.5" font-weight="500" fill="#dbe7ff">
-                <circle cx="340" cy="146" r="7" fill="#2b5fd9"/><path d="M336.5 146 l2.5 2.5 l4.5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="354" y="150">Erken destek</text>
-                <circle cx="340" cy="180" r="7" fill="#2bb8ad"/><path d="M336.5 180 l2.5 2.5 l4.5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="354" y="184">Program raporu</text>
-                <circle cx="340" cy="214" r="7" fill="#8f7be8"/><path d="M336.5 214 l2.5 2.5 l4.5 -5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="354" y="218">Karar kaydı</text>
-              </g>
-            </svg>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -172,7 +127,7 @@ h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em
         <ul><li>Program ve ders düzeyinde görünümler</li><li>Kalite ve akreditasyon için kanıt</li><li>Yönetime sade raporlar</li></ul>
       </div>
       <div class="card">
-        <div class="ic" style="background:#ebe4fb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5bd6" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3"/></svg></div>
+        <div class="ic" style="background:#ebe4fb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6a3db8" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3"/></svg></div>
         <h3>Mesleki gelişim</h3>
         <p>Koçluk gibi uygulamaya dayalı eğitimlerde geri bildirim sürecini kolaylaştıran araçlar.</p>
         <ul><li>Mentor ve aday için ortak alan</li><li>Mobil uyumlu değerlendirme</li><li>Düzenli geri bildirim arşivi</li></ul>
@@ -254,7 +209,7 @@ h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em
 
 <style>
 .cta-wrap{padding:0 16px 90px}
-.cta{max-width:1160px;margin:0 auto;position:relative;overflow:hidden;border-radius:30px;padding:64px 28px;text-align:center;color:#14213d;background:radial-gradient(60% 90% at 15% 20%,#cfe2fd,transparent 70%),radial-gradient(50% 80% at 85% 30%,#e3dafb,transparent 70%),radial-gradient(60% 90% at 60% 100%,#d4f1ee,transparent 70%),#eaf2fd}
+.cta{max-width:1160px;margin:0 auto;position:relative;overflow:hidden;border-radius:30px;padding:64px 28px;text-align:center;color:#14213d;background:radial-gradient(60% 90% at 15% 20%,#cfe2fd,transparent 70%),radial-gradient(50% 80% at 85% 30%,#e3dafb,transparent 70%),radial-gradient(60% 90% at 60% 100%,#e2d8fb,transparent 70%),#eaf2fd}
 .cta h2{font-size:clamp(28px,4.8vw,46px)}
 .cta p{color:#3a4763;max-width:560px;margin:0 auto 30px}
 .cta a.btn{display:inline-block;background:#14213d;color:#fff;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:600}
