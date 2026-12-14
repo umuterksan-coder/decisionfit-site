@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DecisionFit Analytics</title>
 <meta name="description" content="DecisionFit Analytics: eğitim kurumlarının kendi verilerinden öğrenmesi için analiz ve yazılım. Trakya Teknopark, Edirne.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%272%27 y=%272%27 width=%2760%27 height=%2760%27 rx=%2718%27 fill=%27%232b5fd9%27/%3E%3Cpath d=%27M18 40 C24 40 26 32 32 32 L40 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2742%27 cy=%2722%27 r=%276%27 fill=%27white%27/%3E%3Ccircle cx=%2718%27 cy=%2740%27 r=%274.5%27 fill=%27white%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,60 +19,108 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Montserrat","Av
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 14px;letter-spacing:-.015em}
+.grad{background:linear-gradient(90deg,#2b5fd9 0%,#4f8ff0 45%,#3cc6bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hgrid{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}.viz{min-height:360px!important}}
+@media (max-width:520px){.viz{display:none}}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;left:48%;top:8%;background:#9fc3ff}
+.b2{width:36vw;height:36vw;left:62%;top:42%;background:#9fe3dc;animation-duration:22s}
+.b3{width:30vw;height:30vw;left:10%;top:55%;background:#d3c6fb;animation-duration:26s}
+.b4{width:24vw;height:24vw;left:30%;top:4%;background:#cfe1ff;animation-duration:20s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6%,5%) scale(1.12)}}
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 70px -30px rgba(20,40,90,.45)}
+.float1{animation:fl 9s ease-in-out infinite}.float2{animation:fl 7s ease-in-out infinite reverse}.float3{animation:fl 8s ease-in-out 1s infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dash{stroke-dasharray:10 8;animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.pulse{animation:pu 2.6s ease-in-out infinite;transform-origin:330px 100px}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.blob,.float1,.float2,.float3,.dash,.pulse{animation:none}}
 </style>
 </head>
 <body>
 <header>
-  <div style="position:relative;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;background:#dfeaf8;color:#14213d">
-    <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
-      <defs>
-        <filter id="flow" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.006" numOctaves="5" seed="11" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="280" xChannelSelector="R" yChannelSelector="G"/>
-          <feGaussianBlur stdDeviation="6"/>
-        </filter>
-        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .10 0"/></filter>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3ff"/><stop offset=".5" stop-color="#d6e6fb"/><stop offset="1" stop-color="#e9e4f8"/></linearGradient>
-        <linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9cc3f7" stop-opacity="0"/><stop offset=".5" stop-color="#8fb8f2"/><stop offset="1" stop-color="#b9a9ec" stop-opacity=".6"/></linearGradient>
-        <linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0fa" stop-opacity=".3"/></linearGradient>
-        <linearGradient id="b3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a7e3e0" stop-opacity=".1"/><stop offset=".6" stop-color="#9fdcd8"/><stop offset="1" stop-color="#c7d8fb" stop-opacity=".2"/></linearGradient>
-      </defs>
-      <rect width="1440" height="900" fill="url(#sky)"/>
-      <g filter="url(#flow)">
-        <path d="M-100 140 C 300 60, 420 420, 760 380 S 1200 160, 1560 260 L1560 430 C 1180 340, 1000 560, 700 560 S 200 300, -100 370 Z" fill="url(#b2)" opacity=".9"/>
-        <path d="M-100 540 C 260 450, 520 720, 860 650 S 1260 480, 1560 570 L1560 780 C 1200 670, 980 870, 640 840 S 160 650, -100 720 Z" fill="url(#b1)" opacity=".75"/>
-        <path d="M560 -60 C 680 200, 500 380, 740 520 S 1080 720, 1000 980 L1140 980 C 1200 720, 880 560, 860 420 S 860 120, 760 -60 Z" fill="url(#b3)" opacity=".7"/>
-        <path d="M980 -40 C 1120 180, 1300 220, 1500 160 L1500 330 C 1300 380, 1080 300, 940 120 Z" fill="#c9b8f2" opacity=".55"/>
-        <path d="M-80 760 C 200 700, 340 860, 620 900 L-80 900 Z" fill="#f6d6c8" opacity=".55"/>
-      </g>
-      <rect width="1440" height="900" filter="url(#grain)"/>
-    </svg>
-    <div style="position:relative;max-width:1160px;width:100%;margin:0 auto;padding:22px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
-      <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="7" fill="#2f6fde" opacity=".85"/><circle cx="17" cy="13" r="7" fill="#7fd1cb" opacity=".85"/></svg>
-        DecisionFit <span style="font-weight:500;opacity:.6">Analytics</span>
+  <div style="position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#f3f8ff 0%,#e3eefc 55%,#eef0fb 100%);color:#0f1c3a">
+    <div aria-hidden="true" class="aur" style="position:absolute;inset:-20%;pointer-events:none">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    </div>
+    <svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;opacity:.55;pointer-events:none"><defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#2f6fde" opacity=".18"/></pattern><radialGradient id="fade" cx="70%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs><rect width="100%" height="100%" fill="url(#dots)" mask="url(#m)"/></svg>
+
+    <div style="position:relative;max-width:1200px;width:100%;margin:0 auto;padding:20px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <a href="#" aria-label="DecisionFit Analytics" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5fd9"/><stop offset=".55" stop-color="#4f8ff0"/><stop offset="1" stop-color="#3cc6bd"/></linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#lg)"/>
+          <path d="M18 46 L18 18 L30 18 C42 18 48 25 48 32 C48 39 42 46 30 46 Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M18 40 C24 40 26 32 32 32 L40 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 32 L40 40" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="18" cy="40" r="4" fill="#fff"/>
+          <circle cx="42" cy="22" r="5.5" fill="#fff"/>
+        </svg>
+        <span style="display:flex;flex-direction:column;line-height:1">
+          <span style="font-size:20px;font-weight:700;letter-spacing:-.02em;color:#0f1c3a">Decision<span style="background:linear-gradient(90deg,#2b5fd9,#3cc6bd);-webkit-background-clip:text;background-clip:text;color:transparent">Fit</span></span>
+          <span style="font-size:9.5px;font-weight:600;letter-spacing:.42em;color:#55627e;margin-top:5px">ANALYTICS</span>
+        </span>
       </a>
-      <nav style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;align-items:center;font-weight:500">
-        <a href="#cozumler" style="text-decoration:none;opacity:.8">Çözümler</a>
-        <a href="#kimler" style="text-decoration:none;opacity:.8">Kimler için</a>
-        <a href="#nasil" style="text-decoration:none;opacity:.8">Nasıl çalışıyoruz</a>
-        <a href="#hakkimizda" style="text-decoration:none;opacity:.8">Hakkımızda</a>
-        <a href="#iletisim" style="text-decoration:none;background:#14213d;color:#f7f9fc;padding:10px 18px;border-radius:999px;font-weight:600">Görüşme planlayın</a>
+      <nav style="display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;font-weight:500;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);padding:6px;border-radius:999px;box-shadow:0 10px 30px -18px rgba(20,40,90,.4)">
+        <a href="#cozumler" style="text-decoration:none;padding:8px 14px">Çözümler</a>
+        <a href="#kimler" style="text-decoration:none;padding:8px 14px">Kimler için</a>
+        <a href="#nasil" style="text-decoration:none;padding:8px 14px">Nasıl</a>
+        <a href="#hakkimizda" style="text-decoration:none;padding:8px 14px">Hakkımızda</a>
+        <a href="#iletisim" style="text-decoration:none;background:#0f1c3a;color:#fff;padding:9px 18px;border-radius:999px;font-weight:600">İletişim</a>
       </nav>
     </div>
-    <div style="position:relative;flex:1;display:flex;align-items:center;padding:40px 16px 100px">
-      <div style="max-width:1160px;width:100%;margin:0 auto">
-        <p style="display:inline-block;margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;background:rgba(255,255,255,.6);padding:7px 14px;border-radius:999px">Eğitim teknolojileri · Veri · Analiz</p>
-        <h1 style="font-size:clamp(36px,6.8vw,76px);font-weight:300;margin:0 0 24px;line-height:1.06;max-width:900px">Veriden <span style="font-weight:700;color:#2f6fde">karara</span>,<br>akış halinde.</h1>
-        <p style="font-size:clamp(16px,2.2vw,20px);max-width:600px;margin:0 0 36px;color:#3a4763">Eğitim kurumlarının sahip olduğu veriyi okunabilir kanıta, kanıtı da öğrenci ve kurum için iyi kararlara dönüştürüyoruz.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a href="#iletisim" style="background:#2f6fde;color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 12px 30px -12px rgba(47,111,222,.7)">Görüşme planlayın</a>
-          <a href="#cozumler" style="background:rgba(255,255,255,.7);padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600">Çözümleri keşfedin →</a>
+
+    <div style="position:relative;flex:1;display:flex;align-items:center;padding:30px 16px 70px">
+      <div class="hgrid" style="max-width:1200px;width:100%;margin:0 auto">
+        <div>
+          <p style="display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;font-size:12.5px;font-weight:600;letter-spacing:.06em;background:#fff;padding:7px 14px 7px 8px;border-radius:999px;box-shadow:0 8px 24px -14px rgba(20,40,90,.45)"><span style="background:linear-gradient(90deg,#2b5fd9,#3cc6bd);color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.12em">YENİ</span>Eğitim kurumları için karar analitiği</p>
+          <h1 style="font-size:clamp(42px,8vw,96px);font-weight:700;margin:0 0 26px;line-height:.98;letter-spacing:-.045em">Veriniz<br>konuşsun,<br><span class="grad">siz karar verin.</span></h1>
+          <p style="font-size:clamp(16px,2.1vw,20px);max-width:540px;margin:0 0 38px;color:#3d4a68;line-height:1.65">Üniversitelerin ve eğitim kurumlarının elindeki dağınık veriyi sade kanıta, kanıtı da öğrenci ve kurum için daha iyi kararlara dönüştürüyoruz.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a href="#iletisim" style="background:linear-gradient(90deg,#2b5fd9,#4f8ff0);color:#fff;padding:17px 30px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 18px 40px -14px rgba(43,95,217,.75)">Görüşme planlayın →</a>
+            <a href="#cozumler" style="padding:17px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid rgba(15,28,58,.18);background:rgba(255,255,255,.5)">Çözümleri keşfedin</a>
+          </div>
+        </div>
+
+        <div class="viz" aria-hidden="true" style="position:relative;min-height:440px">
+          <div class="glass float1" style="position:absolute;inset:30px 10px 40px 30px;border-radius:28px;padding:26px">
+            <div style="display:flex;gap:6px;margin-bottom:22px"><span style="width:10px;height:10px;border-radius:50%;background:#ff8a8a"></span><span style="width:10px;height:10px;border-radius:50%;background:#ffd27a"></span><span style="width:10px;height:10px;border-radius:50%;background:#7fdcb0"></span></div>
+            <svg viewBox="0 0 400 300" width="100%" style="display:block">
+              <defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#2b5fd9"/><stop offset="1" stop-color="#3cc6bd"/></linearGradient></defs>
+              <g fill="none" stroke-linecap="round">
+                <path d="M40 150 C110 150 110 70 180 70" stroke="#c9d8f5" stroke-width="3"/>
+                <path d="M40 150 C110 150 110 230 180 230" stroke="#c9d8f5" stroke-width="3"/>
+                <path d="M40 150 L180 150" stroke="url(#ln)" stroke-width="4" class="dash"/>
+                <path d="M180 150 C250 150 250 100 330 100" stroke="url(#ln)" stroke-width="4" class="dash"/>
+                <path d="M180 150 C250 150 250 200 330 200" stroke="#c9d8f5" stroke-width="3"/>
+                <path d="M180 70 L330 70" stroke="#dfe7f7" stroke-width="3"/>
+                <path d="M180 230 L330 230" stroke="#dfe7f7" stroke-width="3"/>
+              </g>
+              <circle cx="40" cy="150" r="13" fill="#fff" stroke="#2b5fd9" stroke-width="4"/>
+              <circle cx="180" cy="70" r="9" fill="#fff" stroke="#c9d8f5" stroke-width="3"/>
+              <circle cx="180" cy="150" r="11" fill="#4f8ff0"/>
+              <circle cx="180" cy="230" r="9" fill="#fff" stroke="#c9d8f5" stroke-width="3"/>
+              <circle cx="330" cy="200" r="8" fill="#fff" stroke="#c9d8f5" stroke-width="3"/>
+              <circle cx="330" cy="100" r="16" fill="#3cc6bd" class="pulse"/>
+              <path d="M323 100 l5 5 l10 -11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="glass chip float2" style="position:absolute;left:0;bottom:10px;padding:14px 18px;border-radius:18px;display:flex;gap:12px;align-items:center">
+            <span style="width:36px;height:36px;border-radius:12px;background:#dbe8fd;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b5fd9" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg></span>
+            <span style="line-height:1.25"><b style="display:block;font-size:14px">Veri</b><span style="font-size:12px;color:#55627e">Dağınık kaynaklar tek yerde</span></span>
+          </div>
+          <div class="glass chip float3" style="position:absolute;right:0;top:0;padding:14px 18px;border-radius:18px;display:flex;gap:12px;align-items:center">
+            <span style="width:36px;height:36px;border-radius:12px;background:#d6f4f1;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9a91" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span style="line-height:1.25"><b style="display:block;font-size:14px">Karar</b><span style="font-size:12px;color:#55627e">Kanıta dayalı, izlenebilir</span></span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </header>
+
 
 <style>
 .trust{background:var(--surface);border-bottom:1px solid var(--line)}
